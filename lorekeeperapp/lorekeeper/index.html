@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e5ddd0">
+  <meta name="description" content="A cozy, voice-first studio for stories and worlds.">
+  <title>Lore Keeper — your story notebook</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Lore Keeper home">
+      <svg class="brand-mark" viewBox="0 0 48 42" aria-hidden="true">
+        <path d="M5 8c7-3 13-1 19 3v25c-6-4-12-6-19-3V8Zm38 0c-7-3-13-1-19 3v25c6-4 12-6 19-3V8Z"/>
+        <path d="M10 14c4-1 7 0 10 2m-10 4c4-1 7 0 10 2m18-8c-4-1-7 0-10 2m10 4c-4-1-7 0-10 2"/>
+        <path class="brand-star" d="M24 2v5m-2.5-2.5h5M4 3v4M2 5h4m38 24v4m-2-2h4"/>
+      </svg>
+      <span class="brand-title">Lore Keeper</span>
+      <span class="brand-badge">Built for Wispr Flow <b>• Native Flow Ready</b></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-button" id="theme-toggle" aria-label="Switch to dark chalkboard theme" title="Toggle Light / Dark theme">☾</button>
+      <button class="icon-button sign-in" id="sync-button" aria-label="Sign in for demo sync" title="Demo sync">♙</button>
+    </div>
+  </header>
+  <div id="protocol-banner" class="protocol-banner" role="note" hidden>
+    <span>For live speech recognition, serve Lore Keeper over <a href="http://localhost:3000">http://localhost</a> (Live Server or Docker). Sample notes still work from a file.</span>
+    <button id="protocol-banner-close" class="icon-button" aria-label="Dismiss local server tip">×</button>
+  </div>
+
+  <main class="app-shell">
+    <section class="notebook" aria-label="Story notebook">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">YOUR STORY JOURNAL <span class="date-label" id="date-label"></span></p>
+          <input id="scene-title" class="scene-title" aria-label="Scene title" placeholder="Untitled scene">
+        </div>
+        <button class="text-button" id="lore-open">✦ <span>LORE BOOK</span></button>
+      </div>
+
+      <div class="status-row">
+        <span id="record-status" class="record-status"><i></i> READY WHEN YOU ARE</span>
+        <span id="mood-badge" class="mood-badge">✧ Mood: waiting for a story</span>
+      </div>
+
+      <div class="editor-wrap">
+        <div id="transcript" class="transcript" contenteditable="true" role="textbox" aria-label="Your story transcript" aria-multiline="true" spellcheck="true" data-placeholder="Your story will find its way onto this page…&#10;&#10;Tap the microphone when you’re ready."></div>
+        <span id="interim-transcript" class="transcript-interim" aria-live="polite"></span>
+        <div class="scraps" id="suggestions" aria-live="polite"></div>
+      </div>
+
+      <div class="notebook-footer">
+        <div class="ambience-controls">
+          <label class="switch-label"><input id="auto-mood" type="checkbox" checked><span class="switch"></span> Auto-mood</label>
+          <label class="select-label" for="ambience-select">AMBIENCE</label>
+          <select id="ambience-select" aria-label="Choose ambience">
+            <option value="none">None</option>
+            <option value="rain">Rain &amp; thunder</option>
+            <option value="wind">Wind &amp; crickets</option>
+            <option value="fire">Fireplace crackle</option>
+            <option value="drone">Tension drone</option>
+          </select>
+        </div>
+        <div class="audio-controls">
+          <label class="switch-label"><input id="enhance-toggle" type="checkbox" checked><span class="switch"></span> Lore Keeper enhanced</label>
+          <button class="small-button" id="play-button" disabled>▶ Play</button>
+        </div>
+      </div>
+      <div class="export-row">
+        <button class="text-button" id="export-button" disabled>↓ Export mixed audio (.wav)</button>
+        <button class="text-button" id="share-button">▢ Copy share snippet</button>
+      </div>
+
+      <section class="recorder-area" aria-label="Voice recording controls">
+        <div class="waveform" id="waveform" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="recorder-hint" id="recorder-hint">A quiet place for your next idea.</p>
+        <button id="record-button" class="record-button" aria-label="Record lore" title="Record lore (Space)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"></path></svg>
+        </button>
+        <button id="done-button" class="done-button" hidden>Done</button>
+        <div class="recording-tools">
+          <button id="simulate-button" class="quiet-button">Simulate sample voice note</button>
+          <button id="command-toggle" class="command-pill" aria-pressed="false"><span class="command-dot"></span> Voice commands off</button>
+        </div>
+        <p class="keyboard-hint">Press <kbd>Space</kbd> to record <span>·</span> <kbd>Esc</kbd> to finish</p>
+      </section>
+    </section>
+  </main>
+
+  <aside class="drawer" id="lore-drawer" aria-label="Saved Lore Book" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <div><p class="eyebrow">YOUR WORLDS</p><h2>Saved Lore Book</h2></div>
+      <button id="lore-close" class="icon-button" aria-label="Close Lore Book">×</button>
+    </div>
+    <div class="world-bar"><select id="world-select" aria-label="Choose world"></select><button id="add-world" class="small-button">＋ World</button></div>
+    <form id="character-form" class="character-form">
+      <input id="character-name" placeholder="Character name" aria-label="Character name" required>
+      <input id="character-traits" placeholder="Traits, separated by commas" aria-label="Character traits">
+      <button class="small-button" type="submit">Add character</button>
+    </form>
+    <div id="lore-list" class="lore-list"></div>
+    <p class="drawer-note">Stored only in this browser. Try “Remember Mira has a silver compass.”</p>
+  </aside>
+  <div id="drawer-scrim" class="scrim"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
